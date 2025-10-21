@@ -22,7 +22,7 @@ public class QuizDbContext(DbContextOptions<QuizDbContext> options) : DbContext(
             .HasConversion(
                 v => JsonSerializer.Serialize(v, (JsonSerializerOptions?)null),
                 v => JsonSerializer.Deserialize<List<string>>(v, (JsonSerializerOptions?)null) ?? new List<string>())
-            .HasColumnType("nvarchar(max)");
+            .HasColumnType("text");
 
         // User configuration
         modelBuilder.Entity<User>()
@@ -109,8 +109,22 @@ public class QuizDbContext(DbContextOptions<QuizDbContext> options) : DbContext(
 
         modelBuilder.Entity<UserPodiumStats>()
             .HasOne(ups => ups.User)
-            .WithMany()
+            .WithMany(u => u.PodiumStats)
             .HasForeignKey(ups => ups.UserId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        // Configure DateTime properties to always use UTC
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+        {
+            foreach (var property in entityType.GetProperties())
+            {
+                if (property.ClrType == typeof(DateTime) || property.ClrType == typeof(DateTime?))
+                {
+                    property.SetValueConverter(new Microsoft.EntityFrameworkCore.Storage.ValueConversion.ValueConverter<DateTime, DateTime>(
+                        v => v.Kind == DateTimeKind.Utc ? v : DateTime.SpecifyKind(v, DateTimeKind.Utc),
+                        v => DateTime.SpecifyKind(v, DateTimeKind.Utc)));
+                }
+            }
+        }
     }
 }

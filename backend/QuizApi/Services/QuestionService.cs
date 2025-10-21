@@ -49,8 +49,8 @@ public class QuestionService : IQuestionService
                 CorrectIndex = correctIndex,
                 Source = dto.Source,
                 Category = category,
-                GeneratedAt = DateTime.Now,
-                CreatedAt = DateTime.Now,
+                GeneratedAt = DateTime.UtcNow,
+                CreatedAt = DateTime.UtcNow,
                 QuestionHash = ComputeHash(dto.Question + "|" + string.Join("|", options))
             };
 

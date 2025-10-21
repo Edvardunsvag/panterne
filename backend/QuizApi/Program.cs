@@ -33,8 +33,10 @@ builder.Services.AddCors(options =>
         }
         else
         {
-            // In production, specify allowed origins
-            policy.WithOrigins("https://your-frontend-domain.com")
+            // In production, get allowed origins from configuration
+            var allowedOrigins = builder.Configuration.GetSection("AllowedOrigins").Get<string[]>() 
+                ?? new[] { "https://quiz-frontend.calmdune-d3929ee9.norwayeast.azurecontainerapps.io" };
+            policy.WithOrigins(allowedOrigins)
                   .AllowAnyHeader()
                   .AllowAnyMethod();
         }

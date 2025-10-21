@@ -1,4 +1,5 @@
 using Hangfire;
+using Hangfire.PostgreSql; // Add this line
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using QuizApi.Data;
@@ -32,8 +33,16 @@ public static class ServiceCollectionExtensions
         var maskedConnectionString = connectionString?.Replace("Password=", "Password=***").Replace("User ID=", "User ID=***");
         Console.WriteLine($"DefaultConnection: {maskedConnectionString}");
         
+        if (string.IsNullOrEmpty(connectionString))
+        {
+            throw new InvalidOperationException("DefaultConnection connection string is not configured");
+        }
+        
+        // Use PostgreSQL for all environments
         services.AddDbContext<QuizDbContext>(options =>
-            options.UseSqlServer(connectionString));
+            options.UseNpgsql(connectionString));
+        
+        Console.WriteLine("Using PostgreSQL database provider");
         
         return services;
     }
@@ -66,15 +75,13 @@ public static class ServiceCollectionExtensions
         
         services.AddHangfire(config =>
         {
-            config.UseSqlServerStorage(connectionString, new Hangfire.SqlServer.SqlServerStorageOptions
+            // Use PostgreSQL storage for all environments
+            config.UsePostgreSqlStorage(connectionString, new Hangfire.PostgreSql.PostgreSqlStorageOptions
             {
-                CommandBatchMaxTimeout = TimeSpan.FromMinutes(5),
-                SlidingInvisibilityTimeout = TimeSpan.FromMinutes(5),
-                QueuePollInterval = TimeSpan.Zero,
-                UseRecommendedIsolationLevel = true,
-                DisableGlobalLocks = true,
-                SchemaName = "HangFire" // Explicit schema name
+                SchemaName = "hangfire"
             });
+            
+            Console.WriteLine("Hangfire configured with PostgreSQL storage");
             
             // Add logging
             config.UseDefaultTypeSerializer();
@@ -98,7 +105,7 @@ public static class ServiceCollectionExtensions
         {
             options.AddPolicy("AllowFrontend", policy =>
             {
-                policy.WithOrigins("http://localhost:3000", "https://yourdomain.com")
+                policy.AllowAnyOrigin()
                       .AllowAnyHeader()
                       .AllowAnyMethod();
             });
