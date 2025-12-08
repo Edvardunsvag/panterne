@@ -51,8 +51,8 @@ jobs:
           ${{ env.CONTAINER_REGISTRY }}/quiz-frontend:latest
           ${{ env.CONTAINER_REGISTRY }}/quiz-frontend:${{ github.run_number }}
         build-args: |
-          SUPABASE_URL=${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+            NEXT_PUBLIC_SUPABASE_URL=${{ secrets.SUPABASE_URL }}
+            NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
         platforms: linux/amd64
     
     - name: Build and Push Backend Image
@@ -177,6 +177,8 @@ jobs:
           --parameters frontendImage="fortequizcontainerregistry.azurecr.io/quiz-frontend:${RUN_NUMBER}" \
           --parameters backendImage="fortequizcontainerregistry.azurecr.io/quiz-backend:${RUN_NUMBER}" \
           --parameters sqlConnectionString="${SQL_CONNECTION_STRING}" \
+          --parameters supabaseUrl="${{ secrets.SUPABASE_URL }}" \
+          --parameters supabaseAnonKey="${{ secrets.SUPABASE_ANON_KEY }}" \
           --parameters azureOpenAIApiKey="${AZURE_OPENAI_API_KEY}" \
           --name "deployment-${RUN_NUMBER}" \
           --output table \

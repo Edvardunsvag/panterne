@@ -27,7 +27,13 @@ public class QuizDbContext(DbContextOptions<QuizDbContext> options) : DbContext(
         // User configuration
         modelBuilder.Entity<User>()
             .HasIndex(u => u.GitHubId)
-            .IsUnique();
+            .IsUnique()
+            .HasFilter("\"GitHubId\" IS NOT NULL");
+
+        modelBuilder.Entity<User>()
+            .HasIndex(u => u.GoogleId)
+            .IsUnique()
+            .HasFilter("\"GoogleId\" IS NOT NULL");
 
         modelBuilder.Entity<User>()
             .HasIndex(u => u.Email)

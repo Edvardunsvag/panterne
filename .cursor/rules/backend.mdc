@@ -66,6 +66,9 @@ files: "**/*.cs"
   - Implement repository pattern or use Entity Framework Core directly, depending on the complexity.
   - Use ToDto pattern instead of AutoMapper for object-to-object mapping if needed.
 
+  ## Docker
+  - docker compose is run like this: docker compose
+
   ## Security
   - Use Authentication and Authorization middleware.
   - Implement JWT authentication for stateless API authentication.

@@ -5,7 +5,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5
 
 export const configureApiClient = () => {
   OpenAPI.BASE = API_BASE_URL;
-  OpenAPI.WITH_CREDENTIALS = false;
+  OpenAPI.WITH_CREDENTIALS = true;
   OpenAPI.CREDENTIALS = 'include';
 };
 

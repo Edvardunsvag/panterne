@@ -34,10 +34,11 @@ public class UserController : ControllerBase
         }
 
         var user = await _userService.GetOrCreateUserAsync(
-            syncUserDto.GitHubId,
-            syncUserDto.Email,
-            syncUserDto.Name,
-            syncUserDto.AvatarUrl);
+            gitHubId: syncUserDto.GitHubId,
+            email: syncUserDto.Email,
+            name: syncUserDto.Name,
+            avatarUrl: syncUserDto.AvatarUrl,
+            provider: "GitHub");
 
         var userDto = _userMapper.ToDto(user);
         return Ok(userDto);

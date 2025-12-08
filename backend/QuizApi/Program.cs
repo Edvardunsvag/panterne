@@ -1,4 +1,5 @@
 using QuizApi.Extensions;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +21,35 @@ builder.Services.AddDatabase(builder.Configuration);
 builder.Services.AddApplicationServices();
 builder.Services.AddHangfireServices(builder.Configuration);
 
+// Configure authentication
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+})
+.AddCookie(options =>
+{
+    options.Cookie.Name = "quiz.auth";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.ExpireTimeSpan = TimeSpan.FromDays(30);
+    options.SlidingExpiration = true;
+})
+.AddGoogle(options =>
+{
+    options.ClientId = builder.Configuration["OAuth:Google:ClientId"] ?? "";
+    options.ClientSecret = builder.Configuration["OAuth:Google:ClientSecret"] ?? "";
+    options.CallbackPath = "/api/auth/google/callback";
+})
+.AddGitHub(options =>
+{
+    options.ClientId = builder.Configuration["OAuth:GitHub:ClientId"] ?? "";
+    options.ClientSecret = builder.Configuration["OAuth:GitHub:ClientSecret"] ?? "";
+    options.CallbackPath = "/api/auth/github/callback";
+    options.Scope.Add("user:email");
+});
+
 // Add CORS with environment-specific configuration
 builder.Services.AddCors(options =>
 {
@@ -27,9 +57,11 @@ builder.Services.AddCors(options =>
     {
         if (builder.Environment.IsDevelopment())
         {
-            policy.AllowAnyOrigin()
+            // In development, allow localhost origins with credentials
+            policy.WithOrigins("http://localhost:3000", "http://localhost:3001", "http://localhost:5000")
                   .AllowAnyHeader()
-                  .AllowAnyMethod();
+                  .AllowAnyMethod()
+                  .AllowCredentials();
         }
         else
         {
@@ -38,7 +70,8 @@ builder.Services.AddCors(options =>
                 ?? new[] { "https://quiz-frontend.calmdune-d3929ee9.norwayeast.azurecontainerapps.io" };
             policy.WithOrigins(allowedOrigins)
                   .AllowAnyHeader()
-                  .AllowAnyMethod();
+                  .AllowAnyMethod()
+                  .AllowCredentials(); // Important for cookies
         }
     });
 });
@@ -61,6 +94,10 @@ app.ConfigureSwagger();
 
 // Use CORS early in the pipeline
 app.UseCors("AllowAll");
+
+// Authentication & Authorization middleware
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.ConfigureMiddleware();
 app.MapControllers();

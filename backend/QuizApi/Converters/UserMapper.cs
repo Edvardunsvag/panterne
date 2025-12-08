@@ -11,6 +11,7 @@ public class UserMapper : IUserMapper
         {
             Id = user.Id,
             GitHubId = user.GitHubId,
+            GoogleId = user.GoogleId,
             Email = user.Email,
             Name = user.Name,
             AvatarUrl = user.AvatarUrl,

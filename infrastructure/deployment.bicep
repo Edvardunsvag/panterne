@@ -17,9 +17,9 @@ param azureOpenAIApiKey string
 @description('Azure OpenAI deployment name')
 param azureOpenAIDeploymentName string = 'gpt-4o-mini'
 
-@description('SQL Server connection string')
+@description('PostgreSQL connection string')
 @secure()
-param sqlConnectionString string
+param postgresConnectionString string
 
 var containerAppName = 'quiz-frontend'
 var environmentName = 'quiz-environment'
@@ -121,7 +121,7 @@ resource backendContainerApp 'Microsoft.App/containerApps@2023-05-01' = {
             }
             {
               name: 'ConnectionStrings__DefaultConnection'
-              value: sqlConnectionString
+              value: postgresConnectionString
             }
             {
               name: 'AzureOpenAI__Endpoint'
