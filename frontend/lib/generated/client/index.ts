@@ -20,6 +20,7 @@ export type { SyncUserDto } from './models/SyncUserDto';
 export type { UserDto } from './models/UserDto';
 export type { UserScoreDto } from './models/UserScoreDto';
 
+export { AuthService } from './services/AuthService';
 export { QuizService } from './services/QuizService';
 export { ScoreService } from './services/ScoreService';
 export { UserService } from './services/UserService';

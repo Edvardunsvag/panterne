@@ -5,6 +5,7 @@ import {
   UserService,
   QuestionDto,
   QuizAttemptDto,
+  QuizSessionDto as GeneratedQuizSessionDto,
   LeaderboardEntryDto,
   SubmitQuizWithUserDto,
   UserDto,
@@ -89,7 +90,7 @@ class ApiClient {
 
   async getUserScores(userId: string): Promise<ApiResponse<UserScoreDto[]>> {
     try {
-      const scores = await UserService.getApiUserScores(userId);
+      const scores = await ScoreService.getApiScoreUser(userId);
       return { data: scores };
     } catch (error) {
       return { error: error instanceof Error ? error.message : 'Failed to fetch user scores' };
@@ -98,7 +99,7 @@ class ApiClient {
 
   async getUserQuizSessions(userId: string, category?: string): Promise<ApiResponse<QuizSessionDto[]>> {
     try {
-      const sessions = await UserService.getApiUserQuizSessions(userId, category);
+      const sessions = await QuizService.getApiQuizUserSessions(userId, category);
       return { data: sessions as QuizSessionDto[] };
     } catch (error) {
       return { error: error instanceof Error ? error.message : 'Failed to fetch user quiz sessions' };

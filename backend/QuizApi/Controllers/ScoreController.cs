@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using QuizApi.Dtos;
+using QuizApi.Mappers;
 using QuizApi.Services;
 using System.ComponentModel.DataAnnotations;
 
@@ -11,12 +12,14 @@ public class ScoreController : ControllerBase
 {
     private readonly IQuizScoreService _quizScoreService;
     private readonly IUserService _userService;
+    private readonly IUserMapper _userMapper;
     private readonly ILogger<ScoreController> _logger;
 
-    public ScoreController(IQuizScoreService quizScoreService, IUserService userService, ILogger<ScoreController> logger)
+    public ScoreController(IQuizScoreService quizScoreService, IUserService userService, IUserMapper userMapper, ILogger<ScoreController> logger)
     {
         _quizScoreService = quizScoreService;
         _userService = userService;
+        _userMapper = userMapper;
         _logger = logger;
     }
 
@@ -52,6 +55,15 @@ public class ScoreController : ControllerBase
             _logger.LogError(ex, "Error submitting quiz result for user {UserId}", user.Id);
             return BadRequest("Error submitting quiz result");
         }
+    }
+
+    [HttpGet("user/{userId:guid}")]
+    [ProducesResponseType(typeof(List<UserScoreDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<List<UserScoreDto>>> GetUserScores(Guid userId)
+    {
+        var scores = await _quizScoreService.GetUserScoresAsync(userId);
+        var scoreDtos = _userMapper.ToDtoList(scores);
+        return Ok(scoreDtos);
     }
 
     [HttpGet("leaderboard/{category}")]

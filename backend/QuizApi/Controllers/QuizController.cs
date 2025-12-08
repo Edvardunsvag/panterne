@@ -13,12 +13,14 @@ public class QuizController : ControllerBase
 {
     private readonly IQuestionService _questionService;
     private readonly IQuestionMapper _questionMapper;
+    private readonly IQuizScoreService _quizScoreService;
     private readonly ILogger<QuizController> _logger;
 
-    public QuizController(IQuestionService questionService, IQuestionMapper questionMapper, ILogger<QuizController> logger)
+    public QuizController(IQuestionService questionService, IQuestionMapper questionMapper, IQuizScoreService quizScoreService, ILogger<QuizController> logger)
     {
         _questionService = questionService;
         _questionMapper = questionMapper;
+        _quizScoreService = quizScoreService;
         _logger = logger;
     }
 
@@ -45,5 +47,15 @@ public class QuizController : ControllerBase
         var items = await _questionService.GetRecentByCategoryAsync(category, count);
         var dtos = _questionMapper.ToDtoList(items);
         return Ok(dtos);
+    }
+
+    [HttpGet("user/{userId:guid}/sessions")]
+    [ProducesResponseType(typeof(List<QuizSessionDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<List<QuizSessionDto>>> GetUserQuizSessions(
+        Guid userId,
+        [FromQuery] string? category = null)
+    {
+        var quizSessions = await _quizScoreService.GetUserQuizSessionsAsync(userId, category);
+        return Ok(quizSessions);
     }
 }

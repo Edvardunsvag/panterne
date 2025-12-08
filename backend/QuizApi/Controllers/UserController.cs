@@ -12,14 +12,12 @@ public class UserController : ControllerBase
 {
     private readonly IUserService _userService;
     private readonly IUserMapper _userMapper;
-    private readonly IQuizScoreService _quizScoreService;
     private readonly ILogger<UserController> _logger;
 
-    public UserController(IUserService userService, IUserMapper userMapper, IQuizScoreService quizScoreService, ILogger<UserController> logger)
+    public UserController(IUserService userService, IUserMapper userMapper, ILogger<UserController> logger)
     {
         _userService = userService;
         _userMapper = userMapper;
-        _quizScoreService = quizScoreService;
         _logger = logger;
     }
 
@@ -57,24 +55,5 @@ public class UserController : ControllerBase
 
         var userDto = _userMapper.ToDto(user);
         return Ok(userDto);
-    }
-
-    [HttpGet("{userId:guid}/scores")]
-    [ProducesResponseType(typeof(List<UserScoreDto>), StatusCodes.Status200OK)]
-    public async Task<ActionResult<List<UserScoreDto>>> GetUserScores(Guid userId)
-    {
-        var scores = await _userService.GetUserScoresAsync(userId);
-        var scoreDtos = _userMapper.ToDtoList(scores);
-        return Ok(scoreDtos);
-    }
-
-    [HttpGet("{userId:guid}/quiz-sessions")]
-    [ProducesResponseType(typeof(List<QuizSessionDto>), StatusCodes.Status200OK)]
-    public async Task<ActionResult<List<QuizSessionDto>>> GetUserQuizSessions(
-        Guid userId,
-        [FromQuery] string? category = null)
-    {
-        var quizSessions = await _quizScoreService.GetUserQuizSessionsAsync(userId, category);
-        return Ok(quizSessions);
     }
 } 

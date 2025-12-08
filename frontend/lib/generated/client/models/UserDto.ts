@@ -5,6 +5,7 @@
 export type UserDto = {
     id?: string;
     gitHubId?: string | null;
+    googleId?: string | null;
     email?: string | null;
     name?: string | null;
     avatarUrl?: string | null;

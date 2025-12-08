@@ -6,6 +6,7 @@ import type { AllTimePodiumStatsDto } from '../models/AllTimePodiumStatsDto';
 import type { DailyLeaderboardDto } from '../models/DailyLeaderboardDto';
 import type { LeaderboardEntryDto } from '../models/LeaderboardEntryDto';
 import type { SubmitQuizWithUserDto } from '../models/SubmitQuizWithUserDto';
+import type { UserScoreDto } from '../models/UserScoreDto';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
 import { request as __request } from '../core/request';
@@ -26,6 +27,22 @@ export class ScoreService {
             errors: {
                 400: `Bad Request`,
                 404: `Not Found`,
+            },
+        });
+    }
+    /**
+     * @param userId
+     * @returns UserScoreDto Success
+     * @throws ApiError
+     */
+    public static getApiScoreUser(
+        userId: string,
+    ): CancelablePromise<Array<UserScoreDto>> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/Score/user/{userId}',
+            path: {
+                'userId': userId,
             },
         });
     }
