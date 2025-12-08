@@ -4,10 +4,12 @@ import { Badge } from '@/components/ui/badge';
 import { Trophy, Target, TrendingUp, Clock, Calendar } from 'lucide-react';
 import { useUser } from '@/components/features/user/hooks/useUser';
 import { useLanguage } from '@/lib/i18n/language-context';
+import { useCategoryTranslation } from '@/lib/i18n/category-translations';
 
 export const UserScore = () => {
   const { user, quizSessions, loading, error } = useUser();
   const { t } = useLanguage();
+  const { getCategoryDisplayName } = useCategoryTranslation();
 
   if (loading) {
     return (
@@ -78,7 +80,7 @@ export const UserScore = () => {
           <div key={session.id} className="flex items-center justify-between p-4 border rounded-lg">
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-2">
-                <h3 className="font-semibold">{session.category}</h3>
+                <h3 className="font-semibold">{getCategoryDisplayName(session.category)}</h3>
                 <Badge variant="secondary">{session.totalScore || 0} {t('leaderboard.pts')}</Badge>
                 <Badge variant="outline" className="text-xs">
                   <Calendar className="w-3 h-3 mr-1" />

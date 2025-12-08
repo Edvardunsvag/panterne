@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { useAuth } from "@/lib/auth-context"
 import { useLanguage } from "@/lib/i18n/language-context"
+import { useCategoryTranslation } from "@/lib/i18n/category-translations"
 import SignInButton from "@/components/features/auth/components/SignInButton"
 import { CheckCircle, XCircle, Trophy, Clock, Sparkles, Zap, Target, Star } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
@@ -17,6 +18,7 @@ import { createConfetti, createConfettiFromButton, getOptionBorderColor, getOpti
 export default function QuizGenerator() {
   const { user } = useAuth()
   const { t } = useLanguage()
+  const { getCategoryDisplayName, getTranslatedCategories } = useCategoryTranslation()
   const {
     questions,
     loading,
@@ -110,9 +112,9 @@ export default function QuizGenerator() {
               className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
               disabled={loading || (questions.length > 0 && !isCompleted)}
             >
-              {CATEGORIES.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
+              {getTranslatedCategories().map(({ value, label }) => (
+                <option key={value} value={value}>
+                  {label}
                 </option>
               ))}
             </select>
@@ -158,7 +160,7 @@ export default function QuizGenerator() {
               <div className="flex justify-between items-center">
                 <h2 className="text-xl font-semibold flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-purple-600" />
-                  {t('quiz.quiz')} - {category}
+                  {t('quiz.quiz')} - {getCategoryDisplayName(category)}
                 </h2>
                 <div className="text-sm text-gray-600 bg-gray-100 px-3 py-1 rounded-full">
                   {t('quiz.question')} {currentQuestionIndex + 1} {t('quiz.of')} {questions.length}

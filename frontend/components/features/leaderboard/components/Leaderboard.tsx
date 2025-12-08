@@ -8,10 +8,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Crown, Medal, Award, Clock, Calendar, Trophy, Star } from 'lucide-react';
 import { useQuizScoring } from '@/components/features/quiz/hooks/useQuizScoring';
 import { useLanguage } from '@/lib/i18n/language-context';
+import { useCategoryTranslation } from '@/lib/i18n/category-translations';
 import { QUIZ_CATEGORIES } from '@/lib/constants/categories';
 
 export const Leaderboard = () => {
   const { t } = useLanguage();
+  const { getCategoryDisplayName, getTranslatedCategories } = useCategoryTranslation();
   const { 
     loadLeaderboard, 
     loadDailyLeaderboard, 
@@ -240,9 +242,9 @@ export const Leaderboard = () => {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {QUIZ_CATEGORIES.map((category) => (
-                <SelectItem key={category} value={category}>
-                  {category}
+              {getTranslatedCategories().map(({ value, label }) => (
+                <SelectItem key={value} value={value}>
+                  {label}
                 </SelectItem>
               ))}
             </SelectContent>

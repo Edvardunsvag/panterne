@@ -82,5 +82,15 @@
   "page": {
     "signInRequired": "Sign In Required",
     "signInToViewScores": "Please sign in with GitHub to view your quiz scores and track your progress."
+  },
+  "categories": {
+    "General Knowledge": "General Knowledge",
+    "Science": "Science",
+    "History": "History",
+    "Geography": "Geography",
+    "Entertainment": "Entertainment",
+    "Sports": "Sports",
+    "Name of the Capitals of Europe": "Name of the Capitals of Europe",
+    "American Presidents": "American Presidents"
   }
 }

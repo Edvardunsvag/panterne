@@ -82,5 +82,15 @@
   "page": {
     "signInRequired": "Pålogging Påkrevd",
     "signInToViewScores": "Vennligst logg inn med GitHub for å se quizpoengene dine og spore fremgangen din."
+  },
+  "categories": {
+    "General Knowledge": "Generell Kunnskap",
+    "Science": "Vitenskap",
+    "History": "Historie",
+    "Geography": "Geografi",
+    "Entertainment": "Underholdning",
+    "Sports": "Sport",
+    "Name of the Capitals of Europe": "Navn på Hovedsteder i Europa",
+    "American Presidents": "Amerikanske Presidenter"
   }
 }

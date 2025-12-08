@@ -13,6 +13,8 @@ import {
   DailyLeaderboardDto,
   AllTimePodiumStatsDto
 } from './generated/client';
+import { OpenAPI } from './generated/client/core/OpenAPI';
+import { request } from './generated/client/core/request';
 import './api-config'; // Import to configure the API client
 
 
@@ -49,7 +51,22 @@ class ApiClient {
     language: string = "en"
   ): Promise<ApiResponse<QuestionDto[]>> {
     try {
-      const questions = await QuizService.getApiQuizRecent(category, count, language);
+      // Manually construct request with language parameter since generated service doesn't include it
+      const questions = await request<QuestionDto[]>(OpenAPI, {
+        method: 'GET',
+        url: '/api/Quiz/recent/{category}',
+        path: {
+          'category': category,
+        },
+        query: {
+          'count': count,
+          'language': language,
+        },
+        errors: {
+          400: `Bad Request`,
+        },
+      });
+      
       return { data: questions };
     } catch (error) {
       return { error: error instanceof Error ? error.message : 'Failed to fetch questions' };
