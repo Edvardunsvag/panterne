@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
 import { AuthProvider } from "@/lib/auth-context"
-import { Navbar } from "@/components/common/layout/Navbar"
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
+import { AppSidebar } from "@/components/common/layout/AppSidebar"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -20,12 +21,12 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <AuthProvider>
-          <div className="min-h-screen bg-background">
-            <Navbar />
-            <main className="flex-1">
+          <SidebarProvider>
+            <AppSidebar />
+            <SidebarInset className="bg-[#FCF9F1]">
               {children}
-            </main>
-          </div>
+            </SidebarInset>
+          </SidebarProvider>
         </AuthProvider>
       </body>
     </html>
