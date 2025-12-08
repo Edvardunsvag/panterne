@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using QuizApi.Dtos;
 using QuizApi.Mappers;
 using QuizApi.Services;
@@ -26,16 +27,32 @@ public class AuthController : ControllerBase
     [HttpGet("google")]
     public IActionResult SignInWithGoogle([FromQuery] string? returnUrl = null)
     {
-        var redirectUrl = Url.Action(nameof(GoogleCallback), "Auth", new { returnUrl }, Request.Scheme) ?? "/";
-        var properties = new AuthenticationProperties { RedirectUri = redirectUrl };
+        // The OAuth middleware handles the callback at /signin-google (CallbackPath)
+        // After processing, redirect to our controller action to handle the authenticated user
+        var controllerCallbackUrl = Url.Action(nameof(GoogleCallback), "Auth", new { returnUrl }, Request.Scheme) ?? "/api/auth/google/callback";
+        var properties = new AuthenticationProperties 
+        { 
+            RedirectUri = controllerCallbackUrl // This is where we go AFTER OAuth middleware processes /signin-google
+        };
         return Challenge(properties, "Google");
     }
 
     [HttpGet("github")]
     public IActionResult SignInWithGitHub([FromQuery] string? returnUrl = null)
     {
-        var redirectUrl = Url.Action(nameof(GitHubCallback), "Auth", new { returnUrl }, Request.Scheme) ?? "/";
-        var properties = new AuthenticationProperties { RedirectUri = redirectUrl };
+        // The OAuth middleware handles the callback at /signin-github (CallbackPath)
+        // After processing, redirect to our controller action to handle the authenticated user
+        var controllerCallbackUrl = Url.Action(nameof(GitHubCallback), "Auth", new { returnUrl }, Request.Scheme) ?? "/api/auth/github/callback";
+        
+        // Store returnUrl in the authentication properties so we can retrieve it in the callback
+        var properties = new AuthenticationProperties 
+        { 
+            RedirectUri = controllerCallbackUrl, // This is where we go AFTER OAuth middleware processes /signin-github
+            Items = { { "returnUrl", returnUrl ?? "/" } },
+            AllowRefresh = true
+        };
+        
+        _logger.LogInformation("Initiating GitHub OAuth. Will redirect to controller callback: {CallbackUrl}", controllerCallbackUrl);
         return Challenge(properties, "GitHub");
     }
 
@@ -72,12 +89,26 @@ public class AuthController : ControllerBase
     [HttpGet("github/callback")]
     public async Task<IActionResult> GitHubCallback([FromQuery] string? returnUrl = null)
     {
+        _logger.LogInformation("GitHub callback received. Query string: {QueryString}", Request.QueryString);
+        
         var result = await HttpContext.AuthenticateAsync("GitHub");
         if (!result.Succeeded)
         {
-            _logger.LogWarning("GitHub authentication failed");
-            return Redirect($"/auth/error?message=Authentication failed");
+            _logger.LogWarning("GitHub authentication failed. Failure: {Failure}", result.Failure?.Message);
+            if (result.Failure != null)
+            {
+                _logger.LogError(result.Failure, "GitHub authentication failure details");
+            }
+            return Redirect($"/auth/error?message=Authentication failed: {Uri.EscapeDataString(result.Failure?.Message ?? "Unknown error")}");
         }
+
+        // Retrieve returnUrl from authentication properties if not in query string
+        string? storedReturnUrl = null;
+        if (result.Properties?.Items != null && result.Properties.Items.TryGetValue("returnUrl", out var returnUrlValue))
+        {
+            storedReturnUrl = returnUrlValue;
+        }
+        var finalReturnUrl = returnUrl ?? storedReturnUrl ?? "/";
 
         var claims = result.Principal?.Claims.ToList() ?? new List<Claim>();
         var githubId = claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
@@ -95,8 +126,7 @@ public class AuthController : ControllerBase
 
         await SignInUserAsync(user);
 
-        var frontendUrl = returnUrl ?? "/";
-        return Redirect(frontendUrl);
+        return Redirect(finalReturnUrl);
     }
 
     [HttpGet("me")]

@@ -1,0 +1,9 @@
+# Exclude local configuration files
+QuizApi/appsettings.Local.json
+
+# Exclude other local files
+**/.git
+**/.vs
+**/bin
+**/obj
+**/.idea

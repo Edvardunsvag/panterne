@@ -204,7 +204,9 @@ namespace QuizApi.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("GitHubId")
-                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("GoogleId")
                         .HasColumnType("text");
 
                     b.Property<DateTime>("LastLoginAt")
@@ -220,7 +222,12 @@ namespace QuizApi.Migrations
                         .IsUnique();
 
                     b.HasIndex("GitHubId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("\"GitHubId\" IS NOT NULL");
+
+                    b.HasIndex("GoogleId")
+                        .IsUnique()
+                        .HasFilter("\"GoogleId\" IS NOT NULL");
 
                     b.ToTable("Users");
                 });

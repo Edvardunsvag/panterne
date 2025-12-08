@@ -10,8 +10,10 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:80
-    volumes:
-      - ./QuizApi/appsettings.Local.json:/app/appsettings.Local.json:ro
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=QuizDb;Username=postgres;Password=ForteQuizAdmin@1;
+    # Don't mount appsettings.Local.json in Docker - use environment variable instead
+    # volumes:
+    #   - ./QuizApi/appsettings.Local.json:/app/appsettings.Local.json:ro
     depends_on:
       - postgres
     restart: unless-stopped

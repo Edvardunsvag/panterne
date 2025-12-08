@@ -29,7 +29,7 @@ export function SignOutButton() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="rounded-full">
           <Avatar>
-            <AvatarImage src={user?.user_metadata?.avatar_url ?? ""} />
+            <AvatarImage src={user?.avatarUrl ?? ""} />
             <AvatarFallback>{initials}</AvatarFallback>
           </Avatar>
         </Button>
