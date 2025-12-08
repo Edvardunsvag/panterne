@@ -30,7 +30,8 @@ public class QuizController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<List<QuestionDto>>> GetRecentByCategory(
         [Required] string category, 
-        [FromQuery] int count = 10)
+        [FromQuery] int count = 10,
+        [FromQuery] string language = "en")
     {
         if (string.IsNullOrWhiteSpace(category))
         {
@@ -44,7 +45,13 @@ public class QuizController : ControllerBase
 
         if (count <= 0 || count > 100) count = 10;
 
-        var items = await _questionService.GetRecentByCategoryAsync(category, count);
+        // Validate language parameter
+        if (language != "en" && language != "no")
+        {
+            language = "en"; // Default to English if invalid
+        }
+
+        var items = await _questionService.GetRecentByCategoryAsync(category, count, language);
         var dtos = _questionMapper.ToDtoList(items);
         return Ok(dtos);
     }

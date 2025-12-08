@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
 import { AuthProvider } from "@/lib/auth-context"
+import { LanguageProvider } from "@/lib/i18n/language-context"
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/common/layout/AppSidebar"
 
@@ -20,14 +21,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <AuthProvider>
-          <SidebarProvider>
-            <AppSidebar />
-            <SidebarInset className="bg-[#FCF9F1]">
-              {children}
-            </SidebarInset>
-          </SidebarProvider>
-        </AuthProvider>
+        <LanguageProvider>
+          <AuthProvider>
+            <SidebarProvider>
+              <AppSidebar />
+              <SidebarInset className="bg-[#FCF9F1]">
+                {children}
+              </SidebarInset>
+            </SidebarProvider>
+          </AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   )

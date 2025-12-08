@@ -80,6 +80,10 @@ namespace QuizApi.Migrations
                     b.Property<DateTime>("GeneratedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Options")
                         .IsRequired()
                         .HasColumnType("text");

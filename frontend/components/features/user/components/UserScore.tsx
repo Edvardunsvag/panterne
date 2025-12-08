@@ -3,18 +3,20 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Trophy, Target, TrendingUp, Clock, Calendar } from 'lucide-react';
 import { useUser } from '@/components/features/user/hooks/useUser';
+import { useLanguage } from '@/lib/i18n/language-context';
 
 export const UserScore = () => {
   const { user, quizSessions, loading, error } = useUser();
+  const { t } = useLanguage();
 
   if (loading) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Your Quiz Results</CardTitle>
+          <CardTitle>{t('user.yourQuizResults')}</CardTitle>
         </CardHeader>
         <CardContent>
-          <p>Loading...</p>
+          <p>{t('common.loading')}</p>
         </CardContent>
       </Card>
     );
@@ -24,10 +26,10 @@ export const UserScore = () => {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Your Quiz Results</CardTitle>
+          <CardTitle>{t('user.yourQuizResults')}</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-red-500">Error: {error}</p>
+          <p className="text-red-500">{t('common.error')}: {error}</p>
         </CardContent>
       </Card>
     );
@@ -37,10 +39,10 @@ export const UserScore = () => {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Your Quiz Results</CardTitle>
+          <CardTitle>{t('user.yourQuizResults')}</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground">No quiz results yet. Start taking quizzes to see your progress!</p>
+          <p className="text-muted-foreground">{t('user.noResultsYet')}</p>
         </CardContent>
       </Card>
     );
@@ -68,7 +70,7 @@ export const UserScore = () => {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Trophy className="w-5 h-5" />
-          Your Quiz Results
+          {t('user.yourQuizResults')}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -77,7 +79,7 @@ export const UserScore = () => {
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-2">
                 <h3 className="font-semibold">{session.category}</h3>
-                <Badge variant="secondary">{session.totalScore || 0} pts</Badge>
+                <Badge variant="secondary">{session.totalScore || 0} {t('leaderboard.pts')}</Badge>
                 <Badge variant="outline" className="text-xs">
                   <Calendar className="w-3 h-3 mr-1" />
                   {formatDate(session.completedAt || session.startedAt)}
@@ -86,11 +88,11 @@ export const UserScore = () => {
               <div className="flex items-center gap-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">
                   <Target className="w-4 h-4" />
-                  {session.totalQuestions || 0} questions
+                  {session.totalQuestions || 0} {t('user.questions')}
                 </div>
                 <div className="flex items-center gap-1">
                   <TrendingUp className="w-4 h-4" />
-                  {(session.accuracyPercentage || 0).toFixed(1)}% accuracy
+                  {(session.accuracyPercentage || 0).toFixed(1)}% {t('user.accuracy')}
                 </div>
                 <div className="flex items-center gap-1">
                   <Clock className="w-4 h-4" />
@@ -100,7 +102,7 @@ export const UserScore = () => {
             </div>
             <div className="text-right">
               <div className="text-lg font-bold">{session.correctAnswers || 0}/{session.totalQuestions || 0}</div>
-              <div className="text-sm text-muted-foreground">correct</div>
+              <div className="text-sm text-muted-foreground">{t('user.correct')}</div>
             </div>
           </div>
         ))}

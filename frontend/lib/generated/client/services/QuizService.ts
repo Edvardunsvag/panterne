@@ -11,12 +11,14 @@ export class QuizService {
     /**
      * @param category
      * @param count
+     * @param language
      * @returns QuestionDto Success
      * @throws ApiError
      */
     public static getApiQuizRecent(
         category: string,
         count: number = 10,
+        language: string = 'en',
     ): CancelablePromise<Array<QuestionDto>> {
         return __request(OpenAPI, {
             method: 'GET',
@@ -26,6 +28,7 @@ export class QuizService {
             },
             query: {
                 'count': count,
+                'language': language,
             },
             errors: {
                 400: `Bad Request`,

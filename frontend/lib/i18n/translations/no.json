@@ -1,0 +1,86 @@
+{
+  "common": {
+    "loading": "Laster...",
+    "error": "Feil",
+    "submit": "Send inn",
+    "cancel": "Avbryt",
+    "back": "Tilbake",
+    "save": "Lagre",
+    "delete": "Slett",
+    "edit": "Rediger",
+    "close": "Lukk"
+  },
+  "nav": {
+    "quiz": "Quiz",
+    "myScores": "Mine Poeng",
+    "leaderboard": "Toppliste"
+  },
+  "quiz": {
+    "setup": "Quiz Oppsett",
+    "selectCategory": "Velg Kategori",
+    "startNewQuiz": "Start Ny Quiz",
+    "loadingQuiz": "Laster Quiz...",
+    "quiz": "Quiz",
+    "question": "Spørsmål",
+    "of": "av",
+    "score": "Poeng",
+    "accuracy": "Nøyaktighet",
+    "quizCompleted": "Quiz Fullført!",
+    "correct": "Riktig",
+    "total": "Totalt",
+    "excellentCorrect": "Utmerket! Det er riktig! 🎉",
+    "notQuiteRight": "Ikke helt riktig!",
+    "correctAnswerWas": "Det riktige svaret var:",
+    "source": "Kilde",
+    "signInToSave": "Logg inn for å lagre poengene dine og konkurrere på topplisten!",
+    "scoreSubmitted": "Poeng Sendt Inn!",
+    "scoreSaved": "Poengene dine er lagret og topplisten er oppdatert.",
+    "takeAnotherQuiz": "Ta En Ny Quiz",
+    "submitScore": "Send Inn Poeng & Feir!",
+    "submitting": "Sender inn...",
+    "submitScoreDescription": "Send inn poengene dine for å lagre dem og dukke opp på topplisten"
+  },
+  "auth": {
+    "signIn": "Logg Inn",
+    "signOut": "Logg Ut",
+    "signInWithGitHub": "Logg inn med GitHub",
+    "signInRequired": "Pålogging Påkrevd",
+    "signInDescription": "Vennligst logg inn med GitHub for å få tilgang til denne funksjonen.",
+    "backToHome": "Tilbake til Hjem"
+  },
+  "leaderboard": {
+    "title": "Toppliste",
+    "category": "Kategori:",
+    "daily": "Daglig",
+    "historical": "Historisk",
+    "allTimePodium": "Alltid Podium",
+    "date": "Dato:",
+    "loadingDaily": "Laster daglig toppliste...",
+    "loadingHistorical": "Laster historiske topplister...",
+    "loadingPodium": "Laster podiumstatistikk...",
+    "noResults": "Ingen quizresultater ennå for denne kategorien.",
+    "noHistorical": "Ingen historiske topplister tilgjengelig for denne kategorien.",
+    "noPodium": "Ingen podiumstatistikk ennå for denne kategorien.",
+    "questions": "spørsmål",
+    "accuracy": "nøyaktighet",
+    "pts": "poeng",
+    "participants": "deltakere",
+    "noParticipants": "Ingen deltakere denne dagen",
+    "totalPodiums": "totale podier",
+    "weightedScore": "Vektet Poengsum",
+    "first": "første",
+    "second": "andre",
+    "third": "tredje"
+  },
+  "user": {
+    "yourQuizResults": "Dine Quizresultater",
+    "noResultsYet": "Ingen quizresultater ennå. Start å ta quizzer for å se fremgangen din!",
+    "questions": "spørsmål",
+    "accuracy": "nøyaktighet",
+    "correct": "riktig"
+  },
+  "page": {
+    "signInRequired": "Pålogging Påkrevd",
+    "signInToViewScores": "Vennligst logg inn med GitHub for å se quizpoengene dine og spore fremgangen din."
+  }
+}

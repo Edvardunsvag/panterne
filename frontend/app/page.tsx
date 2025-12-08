@@ -4,14 +4,17 @@ import { Leaderboard } from "@/components/features/leaderboard/components/Leader
 import QuizGenerator from "@/components/features/quiz/components/QuizGenerator"
 import { UserScore } from "@/components/features/user/components/UserScore"
 import { useAuth } from "@/lib/auth-context"
+import { useLanguage } from "@/lib/i18n/language-context"
 import { useSearchParams } from "next/navigation"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import SignInButton from "@/components/features/auth/components/SignInButton"
 import { SignOutButton } from "@/components/features/auth/components/SignOutButton"
+import { LanguageToggle } from "@/components/common/language/LanguageToggle"
 import { Suspense } from "react"
 
 function HomeContent() {
   const { user, loading } = useAuth()
+  const { t } = useLanguage()
   const searchParams = useSearchParams()
   const activeTab = searchParams?.get('tab') || 'quiz'
 
@@ -39,6 +42,7 @@ function HomeContent() {
       <header className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-gray-200 bg-white px-4">
         <SidebarTrigger />
         <div className="flex items-center gap-4">
+          <LanguageToggle />
           {user ? (
             <SignOutButton />
           ) : (
@@ -60,8 +64,8 @@ function HomeContent() {
                 <UserScore />
               ) : (
                 <AuthRequiredPrompt 
-                  title="Sign In Required"
-                  description="Please sign in with GitHub to view your quiz scores and track your progress."
+                  title={t('page.signInRequired')}
+                  description={t('page.signInToViewScores')}
                   showBackButton={false}
                 />
               )}

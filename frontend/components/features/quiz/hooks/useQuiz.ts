@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "@/lib/auth-context";
+import { useLanguage } from "@/lib/i18n/language-context";
 import { apiClient, QuestionDto, QuizAttemptDto } from "@/lib/api-client";
 import { useQuizScoring } from "./useQuizScoring";
 import { useUser } from "@/components/features/user/hooks/useUser";
@@ -24,6 +25,7 @@ interface QuizState {
 
 export const useQuiz = () => {
   const { user: authUser } = useAuth();
+  const { language } = useLanguage();
   const { submitQuizResult, submitting } = useQuizScoring();
   const { user, refreshUserQuizSessions } = useUser();
   
@@ -116,7 +118,7 @@ export const useQuiz = () => {
     setState(prev => ({ ...prev, loading: true, error: null }));
     
     try {
-      const result = await apiClient.getRecentQuestionsByCategory(category, count);
+      const result = await apiClient.getRecentQuestionsByCategory(category, count, language);
       
       if (result.error) {
         setState(prev => ({ ...prev, error: result.error!, loading: false }));

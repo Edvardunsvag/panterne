@@ -1,0 +1,86 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "back": "Back",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close"
+  },
+  "nav": {
+    "quiz": "Quiz",
+    "myScores": "My Scores",
+    "leaderboard": "Leaderboard"
+  },
+  "quiz": {
+    "setup": "Quiz Setup",
+    "selectCategory": "Select Category",
+    "startNewQuiz": "Start New Quiz",
+    "loadingQuiz": "Loading Quiz...",
+    "quiz": "Quiz",
+    "question": "Question",
+    "of": "of",
+    "score": "Score",
+    "accuracy": "Accuracy",
+    "quizCompleted": "Quiz Complete!",
+    "correct": "Correct",
+    "total": "Total",
+    "excellentCorrect": "Excellent! That's correct! 🎉",
+    "notQuiteRight": "Not quite right!",
+    "correctAnswerWas": "The correct answer was:",
+    "source": "Source",
+    "signInToSave": "Sign in to save your score and compete on the leaderboard!",
+    "scoreSubmitted": "Score Submitted Successfully!",
+    "scoreSaved": "Your score has been saved and the leaderboard has been updated.",
+    "takeAnotherQuiz": "Take Another Quiz",
+    "submitScore": "Submit Score & Celebrate!",
+    "submitting": "Submitting...",
+    "submitScoreDescription": "Submit your score to save it and appear on the leaderboard"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "signInWithGitHub": "Sign in with GitHub",
+    "signInRequired": "Sign In Required",
+    "signInDescription": "Please sign in with GitHub to access this feature.",
+    "backToHome": "Back to Home"
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "category": "Category:",
+    "daily": "Daily",
+    "historical": "Historical",
+    "allTimePodium": "All-Time Podium",
+    "date": "Date:",
+    "loadingDaily": "Loading daily leaderboard...",
+    "loadingHistorical": "Loading historical leaderboards...",
+    "loadingPodium": "Loading podium statistics...",
+    "noResults": "No quiz results yet for this category.",
+    "noHistorical": "No historical leaderboards available for this category.",
+    "noPodium": "No podium statistics yet for this category.",
+    "questions": "questions",
+    "accuracy": "accuracy",
+    "pts": "pts",
+    "participants": "participants",
+    "noParticipants": "No participants this day",
+    "totalPodiums": "total podiums",
+    "weightedScore": "Weighted Score",
+    "first": "first",
+    "second": "second",
+    "third": "third"
+  },
+  "user": {
+    "yourQuizResults": "Your Quiz Results",
+    "noResultsYet": "No quiz results yet. Start taking quizzes to see your progress!",
+    "questions": "questions",
+    "accuracy": "accuracy",
+    "correct": "correct"
+  },
+  "page": {
+    "signInRequired": "Sign In Required",
+    "signInToViewScores": "Please sign in with GitHub to view your quiz scores and track your progress."
+  }
+}

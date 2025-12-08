@@ -7,7 +7,7 @@ namespace QuizApi.Services;
 
 public interface IOpenAIService
 {
-    Task<List<QuestionFromOpenAI>> GenerateQuestionsAsync(string category, int count, List<string> existingQuestions);
+    Task<List<QuestionFromOpenAI>> GenerateQuestionsAsync(string category, int count, List<string> existingQuestions, string language = "en");
 } 
 
 public class QuestionFromOpenAI
@@ -41,9 +41,15 @@ public class OpenAIService : IOpenAIService
         _logger = logger;
     }
 
-    public async Task<List<QuestionFromOpenAI>> GenerateQuestionsAsync(string category, int count, List<string> existingQuestions)
+    public async Task<List<QuestionFromOpenAI>> GenerateQuestionsAsync(string category, int count, List<string> existingQuestions, string language = "en")
     {
+        var languageInstruction = language == "no" 
+            ? "All questions, options, and responses must be in Norwegian (Bokmål)." 
+            : "All questions, options, and responses must be in English.";
+
         var prompt = $@"Generate {count} random multiple-choice quiz questions about {category} with 4 answer options each.
+
+{languageInstruction}
 
 Here are previously generated questions that you should NOT duplicate or rephrase:
 {string.Join("\n", existingQuestions)}
@@ -63,12 +69,16 @@ Make sure the questions:
 4. Are COMPLETELY DIFFERENT from the previously generated questions listed above
 5. Cover different aspects of the topic than the previous questions.";
 
+        var systemMessage = language == "no"
+            ? "Du er en quiz-spørsmålsgenerator. Svar alltid med gyldige JSON-arrays."
+            : "You are a quiz question generator. Always respond with valid JSON arrays.";
+
         var chatCompletionsOptions = new ChatCompletionsOptions
         {
             DeploymentName = _deploymentName,
             Messages =
             {
-                new ChatRequestSystemMessage("You are a quiz question generator. Always respond with valid JSON arrays."),
+                new ChatRequestSystemMessage(systemMessage),
                 new ChatRequestUserMessage(prompt)
             },
             MaxTokens = 2000

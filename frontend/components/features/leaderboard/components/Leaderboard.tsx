@@ -7,9 +7,11 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Crown, Medal, Award, Clock, Calendar, Trophy, Star } from 'lucide-react';
 import { useQuizScoring } from '@/components/features/quiz/hooks/useQuizScoring';
+import { useLanguage } from '@/lib/i18n/language-context';
 import { QUIZ_CATEGORIES } from '@/lib/constants/categories';
 
 export const Leaderboard = () => {
+  const { t } = useLanguage();
   const { 
     loadLeaderboard, 
     loadDailyLeaderboard, 
@@ -82,7 +84,7 @@ export const Leaderboard = () => {
     if (entries.length === 0) {
       return (
         <p className="text-muted-foreground">
-          No quiz results yet for this category.
+          {t('leaderboard.noResults')}
         </p>
       );
     }
@@ -103,7 +105,7 @@ export const Leaderboard = () => {
             <div className="flex-1">
               <div className="font-semibold">{entry.userName}</div>
               <div className="text-sm text-muted-foreground">
-                {entry.questionsAnswered || 0} questions • {(entry.accuracyPercentage || 0).toFixed(1)}% accuracy
+                {entry.questionsAnswered || 0} {t('leaderboard.questions')} • {(entry.accuracyPercentage || 0).toFixed(1)}% {t('leaderboard.accuracy')}
               </div>
               <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
                 <div className="flex items-center gap-1">
@@ -118,7 +120,7 @@ export const Leaderboard = () => {
             </div>
             
             <Badge variant="secondary">
-              {entry.totalScore || 0} pts
+              {entry.totalScore || 0} {t('leaderboard.pts')}
             </Badge>
           </div>
         ))}
@@ -130,7 +132,7 @@ export const Leaderboard = () => {
     if (podiumStats.length === 0) {
       return (
         <p className="text-muted-foreground">
-          No podium statistics yet for this category.
+          {t('leaderboard.noPodium')}
         </p>
       );
     }
@@ -151,20 +153,20 @@ export const Leaderboard = () => {
             <div className="flex-1">
               <div className="font-semibold">{stat.userName}</div>
               <div className="text-sm text-muted-foreground">
-                {stat.totalPodiums} total podiums • Weighted Score: {stat.weightedScore}
+                {stat.totalPodiums} {t('leaderboard.totalPodiums')} • {t('leaderboard.weightedScore')}: {stat.weightedScore}
               </div>
               <div className="flex items-center gap-4 text-xs text-muted-foreground mt-1">
                 <div className="flex items-center gap-1">
                   <Crown className="w-3 h-3 text-yellow-500" />
-                  {stat.firstPlaceCount} first
+                  {stat.firstPlaceCount} {t('leaderboard.first')}
                 </div>
                 <div className="flex items-center gap-1">
                   <Medal className="w-3 h-3 text-gray-400" />
-                  {stat.secondPlaceCount} second
+                  {stat.secondPlaceCount} {t('leaderboard.second')}
                 </div>
                 <div className="flex items-center gap-1">
                   <Award className="w-3 h-3 text-amber-600" />
-                  {stat.thirdPlaceCount} third
+                  {stat.thirdPlaceCount} {t('leaderboard.third')}
                 </div>
               </div>
             </div>
@@ -183,7 +185,7 @@ export const Leaderboard = () => {
     if (historicalLeaderboards.length === 0) {
       return (
         <p className="text-muted-foreground">
-          No historical leaderboards available for this category.
+          {t('leaderboard.noHistorical')}
         </p>
       );
     }
@@ -195,7 +197,7 @@ export const Leaderboard = () => {
             <div className="flex items-center gap-2 mb-3">
               <Calendar className="w-4 h-4" />
               <h3 className="font-semibold">{formatDateOnly(dailyBoard.date ?? '')}</h3>
-              <Badge variant="outline">{dailyBoard.entries?.length ?? 0} participants</Badge>
+              <Badge variant="outline">{dailyBoard.entries?.length ?? 0} {t('leaderboard.participants')}</Badge>
             </div>
             {dailyBoard.entries?.length && dailyBoard.entries.length > 0 ? (
               <div className="space-y-2">
@@ -209,12 +211,12 @@ export const Leaderboard = () => {
                       <AvatarFallback className="text-xs">{entry.userName?.slice(0, 2).toUpperCase()}</AvatarFallback>
                     </Avatar>
                     <span className="text-sm font-medium">{entry.userName}</span>
-                    <Badge variant="secondary" className="text-xs">{entry.totalScore} pts</Badge>
+                    <Badge variant="secondary" className="text-xs">{entry.totalScore} {t('leaderboard.pts')}</Badge>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground">No participants this day</p>
+              <p className="text-sm text-muted-foreground">{t('leaderboard.noParticipants')}</p>
             )}
           </div>
         ))}
@@ -229,10 +231,10 @@ export const Leaderboard = () => {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Trophy className="w-5 h-5" />
-          Leaderboard
+          {t('leaderboard.title')}
         </CardTitle>
         <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">Category:</span>
+          <span className="text-sm text-muted-foreground">{t('leaderboard.category')}</span>
           <Select value={selectedCategory} onValueChange={setSelectedCategory}>
             <SelectTrigger className="w-48">
               <SelectValue />
@@ -250,14 +252,14 @@ export const Leaderboard = () => {
       <CardContent>
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="daily">Daily</TabsTrigger>
-            <TabsTrigger value="historical">Historical</TabsTrigger>
-            <TabsTrigger value="podium">All-Time Podium</TabsTrigger>
+            <TabsTrigger value="daily">{t('leaderboard.daily')}</TabsTrigger>
+            <TabsTrigger value="historical">{t('leaderboard.historical')}</TabsTrigger>
+            <TabsTrigger value="podium">{t('leaderboard.allTimePodium')}</TabsTrigger>
           </TabsList>
           
           <TabsContent value="daily" className="mt-4">
             <div className="mb-4">
-              <label className="text-sm text-muted-foreground">Date:</label>
+              <label className="text-sm text-muted-foreground">{t('leaderboard.date')}</label>
               <input
                 type="date"
                 value={selectedDate}
@@ -266,20 +268,20 @@ export const Leaderboard = () => {
               />
             </div>
             
-            {isLoading && <p>Loading daily leaderboard...</p>}
-            {error && <p className="text-red-500">Error: {error}</p>}
+            {isLoading && <p>{t('leaderboard.loadingDaily')}</p>}
+            {error && <p className="text-red-500">{t('common.error')}: {error}</p>}
             {!isLoading && !error && renderLeaderboardEntries(dailyLeaderboard)}
           </TabsContent>
           
           <TabsContent value="historical" className="mt-4">
-            {isLoading && <p>Loading historical leaderboards...</p>}
-            {error && <p className="text-red-500">Error: {error}</p>}
+            {isLoading && <p>{t('leaderboard.loadingHistorical')}</p>}
+            {error && <p className="text-red-500">{t('common.error')}: {error}</p>}
             {!isLoading && !error && renderHistoricalLeaderboards()}
           </TabsContent>
           
           <TabsContent value="podium" className="mt-4">
-            {isLoading && <p>Loading podium statistics...</p>}
-            {error && <p className="text-red-500">Error: {error}</p>}
+            {isLoading && <p>{t('leaderboard.loadingPodium')}</p>}
+            {error && <p className="text-red-500">{t('common.error')}: {error}</p>}
             {!isLoading && !error && renderPodiumStats()}
           </TabsContent>
         </Tabs>

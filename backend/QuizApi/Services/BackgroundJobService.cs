@@ -33,7 +33,9 @@ public class BackgroundJobService : IBackgroundJobService
                 _logger.LogInformation("Generating {Count} questions for category: {Category}", 
                     questionsPerCategory, category);
                 
-                await _questionService.GenerateAndStoreAsync(category, questionsPerCategory);
+                // Generate questions for both English and Norwegian
+                await _questionService.GenerateAndStoreAsync(category, questionsPerCategory, "en");
+                await _questionService.GenerateAndStoreAsync(category, questionsPerCategory, "no");
                 
                 _logger.LogInformation("Successfully generated questions for category: {Category}", category);
             }

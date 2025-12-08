@@ -1,6 +1,7 @@
 'use client'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import SignInButton from "@/components/features/auth/components/SignInButton"
+import { useLanguage } from "@/lib/i18n/language-context"
 import { Lock, ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -12,10 +13,13 @@ interface AuthRequiredPromptProps {
 }
 
 export function AuthRequiredPrompt({ 
-  title = "Sign In Required", 
-  description = "Please sign in with GitHub to access this feature.",
+  title, 
+  description,
   showBackButton = true 
 }: AuthRequiredPromptProps) {
+  const { t } = useLanguage()
+  const finalTitle = title || t('auth.signInRequired')
+  const finalDescription = description || t('auth.signInDescription')
   return (
     <div className="flex items-center justify-center min-h-[400px] p-4">
       <Card className="w-full max-w-md text-center">
@@ -23,9 +27,9 @@ export function AuthRequiredPrompt({
           <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 mb-4">
             <Lock className="h-6 w-6 text-blue-600" />
           </div>
-          <CardTitle>{title}</CardTitle>
+          <CardTitle>{finalTitle}</CardTitle>
           <CardDescription>
-            {description}
+            {finalDescription}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -34,7 +38,7 @@ export function AuthRequiredPrompt({
             <Button variant="ghost" asChild className="w-full">
               <Link href="/" className="flex items-center gap-2">
                 <ArrowLeft className="w-4 h-4" />
-                Back to Home
+                {t('auth.backToHome')}
               </Link>
             </Button>
           )}

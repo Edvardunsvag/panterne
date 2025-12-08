@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { useAuth } from "@/lib/auth-context"
+import { useLanguage } from "@/lib/i18n/language-context"
 import SignInButton from "@/components/features/auth/components/SignInButton"
 import { CheckCircle, XCircle, Trophy, Clock, Sparkles, Zap, Target, Star } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
@@ -15,6 +16,7 @@ import { createConfetti, createConfettiFromButton, getOptionBorderColor, getOpti
  */
 export default function QuizGenerator() {
   const { user } = useAuth()
+  const { t } = useLanguage()
   const {
     questions,
     loading,
@@ -90,7 +92,7 @@ export default function QuizGenerator() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Target className="w-5 h-5 text-blue-600" />
-            Quiz Setup
+            {t('quiz.setup')}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -99,7 +101,7 @@ export default function QuizGenerator() {
               htmlFor="category" 
               className="block text-sm font-medium text-gray-700 mb-2"
             >
-              Select Category
+              {t('quiz.selectCategory')}
             </label>
             <select
               id="category"
@@ -124,12 +126,12 @@ export default function QuizGenerator() {
             {loading ? (
               <>
                 <div className="quiz-loading w-4 h-4 mr-2 rounded-full"></div>
-                Loading Quiz...
+                {t('quiz.loadingQuiz')}
               </>
             ) : (
               <>
                 <Zap className="w-4 h-4 mr-2" />
-                Start New Quiz
+                {t('quiz.startNewQuiz')}
               </>
             )}
           </Button>
@@ -156,10 +158,10 @@ export default function QuizGenerator() {
               <div className="flex justify-between items-center">
                 <h2 className="text-xl font-semibold flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-purple-600" />
-                  Quiz - {category}
+                  {t('quiz.quiz')} - {category}
                 </h2>
                 <div className="text-sm text-gray-600 bg-gray-100 px-3 py-1 rounded-full">
-                  Question {currentQuestionIndex + 1} of {questions.length}
+                  {t('quiz.question')} {currentQuestionIndex + 1} {t('quiz.of')} {questions.length}
                 </div>
               </div>
               
@@ -175,17 +177,17 @@ export default function QuizGenerator() {
                 <div className="flex items-center gap-4">
                   <div className="flex items-center text-green-600">
                     <Trophy className="w-4 h-4 mr-1" />
-                    <span className="font-semibold">Score: {score.correct}/{score.total}</span>
+                    <span className="font-semibold">{t('quiz.score')}: {score.correct}/{score.total}</span>
                   </div>
                   <div className="flex items-center text-blue-600">
                     <Star className="w-4 h-4 mr-1" />
-                    <span>{score.total > 0 ? ((score.correct / score.total) * 100).toFixed(0) : 0}% Accuracy</span>
+                    <span>{score.total > 0 ? ((score.correct / score.total) * 100).toFixed(0) : 0}% {t('quiz.accuracy')}</span>
                   </div>
                 </div>
                 {isCompleted && (
                   <div className="flex items-center text-green-600 quiz-score-celebration">
                     <CheckCircle className="w-4 h-4 mr-1" />
-                    Quiz Completed!
+                    {t('quiz.quizCompleted')}
                   </div>
                 )}
               </div>
@@ -247,15 +249,15 @@ export default function QuizGenerator() {
                   <div className="quiz-score-celebration bg-green-50 text-green-700 p-4 rounded-lg border border-green-200">
                     <div className="flex items-center justify-center gap-2">
                       <Sparkles className="w-5 h-5" />
-                      <span className="font-semibold text-lg">Excellent! That's correct! 🎉</span>
+                      <span className="font-semibold text-lg">{t('quiz.excellentCorrect')}</span>
                     </div>
                   </div>
                 ) : (
                   <div className="bg-red-50 text-red-700 p-4 rounded-lg border border-red-200">
                     <div className="text-center">
-                      <span className="font-semibold">Not quite right!</span>
+                      <span className="font-semibold">{t('quiz.notQuiteRight')}</span>
                       <br />
-                      <span className="text-sm">The correct answer was: <strong>{currentQuestion.options?.[currentQuestion.correctIndex ?? 0]}</strong></span>
+                      <span className="text-sm">{t('quiz.correctAnswerWas')} <strong>{currentQuestion.options?.[currentQuestion.correctIndex ?? 0]}</strong></span>
                     </div>
                   </div>
                 )}
@@ -265,7 +267,7 @@ export default function QuizGenerator() {
             <div className="mt-6 pt-4 border-t border-gray-200">
               <div className="flex items-center gap-2 text-sm text-gray-500">
                 <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
-                <span className="italic">Source: {currentQuestion.source}</span>
+                <span className="italic">{t('quiz.source')}: {currentQuestion.source}</span>
               </div>
             </div>
           </CardContent>
@@ -278,7 +280,7 @@ export default function QuizGenerator() {
           <CardHeader>
             <CardTitle className="flex items-center text-2xl">
               <Trophy className="w-8 h-8 mr-3 text-yellow-600" />
-              Quiz Complete! 🎉
+              {t('quiz.quizCompleted')} 🎉
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -288,41 +290,41 @@ export default function QuizGenerator() {
                   <div className="text-3xl font-bold text-green-600 mb-1">
                     {score.correct}
                   </div>
-                  <div className="text-sm text-gray-600 font-medium">Correct</div>
+                  <div className="text-sm text-gray-600 font-medium">{t('quiz.correct')}</div>
                 </div>
                 <div className="quiz-score-celebration" style={{animationDelay: '0.2s'}}>
                   <div className="text-3xl font-bold text-blue-600 mb-1">
                     {score.total}
                   </div>
-                  <div className="text-sm text-gray-600 font-medium">Total</div>
+                  <div className="text-sm text-gray-600 font-medium">{t('quiz.total')}</div>
                 </div>
                 <div className="quiz-score-celebration" style={{animationDelay: '0.4s'}}>
                   <div className="text-3xl font-bold text-purple-600 mb-1">
                     {((score.correct / score.total) * 100).toFixed(0)}%
                   </div>
-                  <div className="text-sm text-gray-600 font-medium">Accuracy</div>
+                  <div className="text-sm text-gray-600 font-medium">{t('quiz.accuracy')}</div>
                 </div>
               </div>
             </div>
 
             {!user ? (
               <div className="text-center space-y-4">
-                <p className="text-gray-600">Sign in to save your score and compete on the leaderboard!</p>
+                <p className="text-gray-600">{t('quiz.signInToSave')}</p>
                 <SignInButton />
               </div>
             ) : isSubmitted ? (
               <div className="text-center space-y-4">
                 <div className="flex items-center justify-center text-green-600 quiz-score-celebration">
                   <CheckCircle className="w-8 h-8 mr-3" />
-                  <span className="text-xl font-semibold">Score Submitted Successfully!</span>
+                  <span className="text-xl font-semibold">{t('quiz.scoreSubmitted')}</span>
                 </div>
-                <p className="text-gray-600">Your score has been saved and the leaderboard has been updated.</p>
+                <p className="text-gray-600">{t('quiz.scoreSaved')}</p>
                 <Button 
                   onClick={startNewQuiz} 
                   className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-[1.05]"
                 >
                   <Zap className="w-4 h-4 mr-2" />
-                  Take Another Quiz
+                  {t('quiz.takeAnotherQuiz')}
                 </Button>
               </div>
             ) : (
@@ -336,17 +338,17 @@ export default function QuizGenerator() {
                   {submitting ? (
                     <>
                       <Clock className="w-5 h-5 mr-2 animate-spin" />
-                      Submitting...
+                      {t('quiz.submitting')}
                     </>
                   ) : (
                     <>
                       <Trophy className="w-5 h-5 mr-2" />
-                      Submit Score & Celebrate!
+                      {t('quiz.submitScore')}
                     </>
                   )}
                 </Button>
                 <p className="text-sm text-gray-500 text-center">
-                  Submit your score to save it and appear on the leaderboard
+                  {t('quiz.submitScoreDescription')}
                 </p>
               </div>
             )}

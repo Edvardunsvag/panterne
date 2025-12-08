@@ -1,6 +1,7 @@
 'use client'
 
 import { useAuth } from "@/lib/auth-context"
+import { useLanguage } from "@/lib/i18n/language-context"
 import {
   Sidebar,
   SidebarContent,
@@ -15,18 +16,18 @@ import { cn } from "@/lib/utils"
 
 const navigationItems = [
   {
-    title: "Quiz",
+    titleKey: "nav.quiz",
     icon: BookOpen,
     id: "quiz",
   },
   {
-    title: "My Scores",
+    titleKey: "nav.myScores",
     icon: Trophy,
     id: "scores",
     requiresAuth: true,
   },
   {
-    title: "Leaderboard",
+    titleKey: "nav.leaderboard",
     icon: BarChart3,
     id: "leaderboard",
   },
@@ -34,6 +35,7 @@ const navigationItems = [
 
 export function AppSidebar() {
   const { user } = useAuth()
+  const { t } = useLanguage()
   const searchParams = useSearchParams()
   const router = useRouter()
   const activeTab = searchParams?.get('tab') || 'quiz'
@@ -83,7 +85,7 @@ export function AppSidebar() {
                       "w-5 h-5 flex-shrink-0",
                       isActive ? "text-gray-900" : "text-gray-600"
                     )} />
-                    <span className="text-sm">{item.title}</span>
+                    <span className="text-sm">{t(item.titleKey)}</span>
                   </div>
                 </SidebarMenuButton>
               </SidebarMenuItem>

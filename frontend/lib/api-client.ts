@@ -45,10 +45,11 @@ class ApiClient {
   // Quiz methods
   async getRecentQuestionsByCategory(
     category: string,
-    count: number = 10
+    count: number = 10,
+    language: string = "en"
   ): Promise<ApiResponse<QuestionDto[]>> {
     try {
-      const questions = await QuizService.getApiQuizRecent(category, count);
+      const questions = await QuizService.getApiQuizRecent(category, count, language);
       return { data: questions };
     } catch (error) {
       return { error: error instanceof Error ? error.message : 'Failed to fetch questions' };
