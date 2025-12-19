@@ -17,9 +17,18 @@ param azureOpenAIApiKey string
 @description('Azure OpenAI deployment name')
 param azureOpenAIDeploymentName string = 'gpt-4o-mini'
 
-@description('PostgreSQL connection string')
+@description('PostgreSQL admin username')
+param postgresAdminUsername string = 'quizadmin'
+
+@description('PostgreSQL admin password')
 @secure()
-param postgresConnectionString string
+param postgresAdminPassword string
+
+@description('PostgreSQL server name (must be globally unique)')
+param postgresServerName string = 'quiz-postgres-${uniqueString(resourceGroup().id)}'
+
+@description('PostgreSQL database name')
+param postgresDatabaseName string = 'QuizDb'
 
 var containerAppName = 'quiz-frontend'
 var environmentName = 'quiz-environment'
@@ -67,6 +76,74 @@ resource containerAppEnvironment 'Microsoft.App/managedEnvironments@2023-05-01' 
     }
   }
 }
+
+resource postgresServer 'Microsoft.DBforPostgreSQL/flexibleServers@2023-06-01-preview' = {
+  name: postgresServerName
+  location: location
+  tags: {
+    Environment: 'Production'
+    Project: 'Quiz'
+    ManagedBy: 'Bicep'
+  }
+  sku: {
+    name: 'Standard_B1ms'
+    tier: 'Burstable'
+  }
+  properties: {
+    version: '15'
+    administratorLogin: postgresAdminUsername
+    administratorLoginPassword: postgresAdminPassword
+    storage: {
+      storageSizeGB: 32
+    }
+    backup: {
+      backupRetentionDays: 7
+      geoRedundantBackup: 'Disabled'
+    }
+    highAvailability: {
+      mode: 'Disabled'
+    }
+    maintenanceWindow: {
+      customWindow: 'Disabled'
+      dayOfWeek: 0
+      startHour: 0
+      startMinute: 0
+    }
+    authConfig: {
+      activeDirectoryAuth: 'Disabled'
+      passwordAuth: 'Enabled'
+    }
+  }
+}
+
+resource postgresDatabase 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2023-06-01-preview' = {
+  parent: postgresServer
+  name: postgresDatabaseName
+  properties: {
+    charset: 'UTF8'
+    collation: 'en_US.utf8'
+  }
+}
+
+resource postgresFirewallRule 'Microsoft.DBforPostgreSQL/flexibleServers/firewallRules@2023-06-01-preview' = {
+  parent: postgresServer
+  name: 'AllowAzureServices'
+  properties: {
+    startIpAddress: '0.0.0.0'
+    endIpAddress: '0.0.0.0'
+  }
+}
+
+resource postgresFirewallRuleContainerApps 'Microsoft.DBforPostgreSQL/flexibleServers/firewallRules@2023-06-01-preview' = {
+  parent: postgresServer
+  name: 'AllowContainerApps'
+  properties: {
+    startIpAddress: '0.0.0.0'
+    endIpAddress: '255.255.255.255'
+  }
+}
+
+var postgresConnectionString = 'Host=${postgresServer.properties.fullyQualifiedDomainName};Port=5432;Database=${postgresDatabaseName};Username=${postgresAdminUsername};Password=${postgresAdminPassword};SSL Mode=Require;'
 
 resource backendContainerApp 'Microsoft.App/containerApps@2023-05-01' = {
   name: 'quiz-backend'
@@ -218,3 +295,6 @@ output backendUrl string = 'https://${backendContainerApp.properties.configurati
 output containerAppName string = frontendContainerApp.name
 output environmentName string = containerAppEnvironment.name
 output containerRegistryLoginServer string = containerRegistry.properties.loginServer
+output postgresServerName string = postgresServer.name
+output postgresServerFqdn string = postgresServer.properties.fullyQualifiedDomainName
+output postgresDatabaseName string = postgresDatabase.name
