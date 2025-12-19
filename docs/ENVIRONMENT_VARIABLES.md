@@ -170,11 +170,6 @@ Host=<server-fqdn>;Port=5432;Database=QuizDb;Username=<admin-user>;Password=<adm
 openssl rand -base64 32
 ```
 
-### Using the Setup Script
-```bash
-./scripts/generate-env.sh
-```
-
 ### Using PowerShell (Windows)
 ```powershell
 [Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Minimum 0 -Maximum 256 }))
@@ -186,8 +181,11 @@ openssl rand -base64 32
 
 **Local:**
 ```bash
-# Check if .env.local exists and has required variables
-./scripts/validate-env.sh
+# Check if .env.local exists
+test -f .env.local && echo ".env.local exists" || echo ".env.local missing"
+
+# View variables (be careful with secrets)
+cat .env.local | grep -v "PASSWORD\|KEY" 
 ```
 
 **Production:**

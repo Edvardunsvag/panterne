@@ -60,11 +60,6 @@ docker build -t fortequizcontainerregistry.azurecr.io/quiz-backend:latest .
 docker push fortequizcontainerregistry.azurecr.io/quiz-backend:latest
 ```
 
-Or use the provided script:
-```bash
-./scripts/build-and-push.sh
-```
-
 #### Step 2: Deploy Infrastructure
 
 1. **Login to Azure:**

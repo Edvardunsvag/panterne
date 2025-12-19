@@ -30,11 +30,6 @@ A full-stack quiz application with automated question generation using Azure Ope
    docker compose -f docker-compose.local.yml up
    ```
 
-   Or use the setup script:
-   ```bash
-   ./scripts/setup-local.sh
-   ```
-
 4. **Access the application**
    - Frontend: http://localhost:3000
    - Backend API: http://localhost:5001
@@ -52,7 +47,6 @@ panterne/
 ├── frontend/          # Next.js frontend application
 ├── backend/           # .NET 8 Web API backend
 ├── infrastructure/    # Azure Bicep infrastructure as code
-├── scripts/           # Deployment and setup scripts
 └── docs/              # Documentation
 ```
 

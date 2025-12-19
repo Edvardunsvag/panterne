@@ -42,9 +42,9 @@ cd panterne
    - `FRONTEND_PORT`: Frontend port (default: 3000)
    - `AZURE_OPENAI_DEPLOYMENT_NAME`: Model deployment (default: gpt-4o-mini)
 
-3. Generate a secure password (optional):
+   **Tip:** Generate a secure password using:
    ```bash
-   ./scripts/generate-env.sh
+   openssl rand -base64 32
    ```
 
 ## Step 3: Start the Application Stack
@@ -74,12 +74,6 @@ docker compose -f docker-compose.local.yml down
 Stop and remove volumes (clean slate):
 ```bash
 docker compose -f docker-compose.local.yml down -v
-```
-
-### Option B: Using the Setup Script
-
-```bash
-./scripts/setup-local.sh
 ```
 
 ## Step 4: Verify Services Are Running
