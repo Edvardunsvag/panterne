@@ -2,7 +2,7 @@
 
 import { useQuizQuestion } from "../hooks/useQuizQuestion"
 
-/**
+/***
  * Type definition for the QuizQuestion component props
  */
 export interface QuizQuestionProps {

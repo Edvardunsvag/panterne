@@ -7,14 +7,14 @@ A .NET 8 Web API backend for the quiz application with daily question generation
 - **Daily Question Generation**: Automated daily generation of quiz questions using Hangfire
 - **Uniqueness Checking**: Prevents duplicate questions using hash comparison and text similarity
 - **Azure OpenAI Integration**: Uses Azure OpenAI for question generation and embeddings
-- **SQL Server Database**: Entity Framework Core with SQL Server
+- **PostgreSQL Database**: Entity Framework Core with PostgreSQL
 - **RESTful API**: Clean API endpoints for frontend integration
 - **Hangfire Dashboard**: Monitor background jobs
 
 ## Prerequisites
 
 - .NET 8 SDK
-- SQL Server (LocalDB for development)
+- PostgreSQL (or use Docker Compose for local development)
 - Azure OpenAI account and API key
 
 ## Setup Instructions
@@ -31,12 +31,12 @@ dotnet restore
 
 ### 3. Configure Settings
 
-Update `appsettings.Development.json`:
+For local development, use environment variables or update `appsettings.Development.json`:
 
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=QuizDb;Trusted_Connection=true;MultipleActiveResultSets=true"
+    "DefaultConnection": "Host=localhost;Port=5434;Database=QuizDb;Username=postgres;Password=your-password;"
   },
   "AzureOpenAI": {
     "Endpoint": "https://your-resource.openai.azure.com/",
@@ -45,6 +45,8 @@ Update `appsettings.Development.json`:
   }
 }
 ```
+
+**Note:** For Docker Compose setup, see the root [README](../README.md) and [Local Setup Guide](../docs/LOCAL_SETUP.md).
 
 ### 4. Create Database
 ```bash
@@ -100,21 +102,28 @@ Questions are automatically generated daily at 6:00 AM using Hangfire. Each cate
 
 ## Docker Support
 
-### Using Docker Compose
+### Using Docker Compose (Recommended)
+
+Use the unified docker-compose file from the project root:
+
 ```bash
-cd backend
-docker-compose up -d
+# From project root
+docker compose -f docker-compose.local.yml up
 ```
 
 This will start:
-- Quiz API on port 5000
-- SQL Server on port 1433
+- Quiz API on port 5001
+- PostgreSQL on port 5434
+- Frontend on port 3000
 
 ### Environment Variables for Docker
-- `ConnectionStrings__DefaultConnection`: SQL Server connection string
+
+- `ConnectionStrings__DefaultConnection`: PostgreSQL connection string (format: `Host=postgres;Port=5432;Database=QuizDb;Username=postgres;Password=<password>;`)
 - `AzureOpenAI__Endpoint`: Azure OpenAI endpoint
 - `AzureOpenAI__ApiKey`: Azure OpenAI API key
 - `AzureOpenAI__DeploymentName`: Model deployment name
+
+See [Environment Variables](../docs/ENVIRONMENT_VARIABLES.md) for complete reference.
 
 ## Database Schema
 
@@ -156,17 +165,20 @@ dotnet test
 
 ## Production Deployment
 
-1. Update connection string for production SQL Server
-2. Set Azure OpenAI credentials
+1. Deploy infrastructure using Bicep (creates Azure PostgreSQL automatically)
+2. Set Azure OpenAI credentials via Bicep parameters
 3. Configure CORS for your frontend domain
-4. Deploy to Azure App Service, IIS, or Docker
+4. Deploy to Azure Container Apps
+
+See [Production Deployment Guide](../docs/PRODUCTION_DEPLOYMENT.md) for detailed instructions.
 
 ## Troubleshooting
 
-### SQL Server Connection Issues
-- Ensure SQL Server LocalDB is installed
-- Check connection string format
-- Verify database permissions
+### PostgreSQL Connection Issues
+- Ensure PostgreSQL is running (check Docker container if using Docker Compose)
+- Verify connection string format: `Host=hostname;Port=5432;Database=dbname;Username=user;Password=pass;`
+- Check database exists and user has proper permissions
+- For production, ensure firewall rules allow Container Apps access
 
 ### Azure OpenAI Issues
 - Verify endpoint and API key
@@ -174,6 +186,12 @@ dotnet test
 - Ensure sufficient quota for API calls
 
 ### Hangfire Issues
-- Check SQL Server connection for Hangfire storage
+- Check PostgreSQL connection for Hangfire storage
 - Verify background service is running
-- Monitor Hangfire dashboard for job status 
+- Monitor Hangfire dashboard for job status
+- Ensure database migrations have been applied (Hangfire creates its own tables)
+
+### Docker Issues
+- Ensure all services are healthy: `docker compose -f docker-compose.local.yml ps`
+- Check logs: `docker compose -f docker-compose.local.yml logs backend`
+- Verify environment variables are set correctly in `.env.local` 
